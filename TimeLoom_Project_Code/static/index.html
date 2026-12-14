@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TimeLoom – Productivity Visualizer</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head><body><main class="container">
+<header><div><p class="eyebrow">PERSONAL PRODUCTIVITY</p><h1>TimeLoom</h1>
+<p class="muted">See where your time goes. Make every hour count.</p></div>
+<div class="score"><span>Productivity score</span><strong id="score">0%</strong></div></header>
+<section class="panel"><h2>Track an activity</h2><div class="tracker">
+<input id="title" placeholder="What are you working on? (optional)">
+<select id="category"></select><button id="startBtn">Start timer</button>
+<button id="stopBtn" disabled class="secondary">Stop timer</button></div>
+<p id="timerStatus" class="muted">No timer running.</p></section>
+<section class="panel"><div class="between"><h2>Overview</h2><select id="period">
+<option value="7">Last 7 days</option><option value="28">Last 28 days</option><option value="90">Last 90 days</option></select></div>
+<div class="stats"><div><span>Total tracked</span><strong id="total">0 min</strong></div>
+<div><span>Daily focus goal</span><strong id="goal">0%</strong></div></div>
+<div class="charts"><div><h3>Time by category</h3><canvas id="categoryChart"></canvas></div>
+<div><h3>Hours tracked per day</h3><canvas id="dailyChart"></canvas></div></div></section>
+<section class="panel"><h2>Activity heatmap</h2><p class="muted">Minutes tracked by weekday and hour</p><div id="heatmap" class="heatmap"></div></section>
+<section class="panel"><h2>Insights</h2><ul id="insights"></ul></section>
+<footer>TimeLoom · Your data stays in your local SQLite database.</footer>
+</main><script src="/app.js"></script></body></html>
